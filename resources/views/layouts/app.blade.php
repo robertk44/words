@@ -34,20 +34,6 @@
             @yield('content')
         </main>
     </div>
-    <div class="container">
-        <div class="card">
-            <div class="card-header">
-                Icons
-            </div>
-            <div class="card-body text-center h2">
-                <i class="bi bi-bag-heart-fill"></i>
-                <i class="bi bi-app"></i>
-                <i class="bi bi-arrow-right-square-fill"></i>
-                <i class="bi bi-bag-check-fill"></i>
-                <i class="bi bi-calendar-plus-fill"></i>
-            </div>
-        </div>
-    </div>
 </body>
 
 </html>
