@@ -31,6 +31,7 @@
     </nav>
     <div class="container">
         <main class="mb-5">
+            @include('messages')
             @yield('content')
         </main>
     </div>

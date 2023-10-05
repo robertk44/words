@@ -19,4 +19,10 @@ class Word extends Model
     protected $casts = [
         'date' => 'date',
     ];
+
+    public static $validationRules = [
+        'saying' => ['required'],
+        'meaning' => ['required'],
+        'date' => ['required'],
+    ];
 }

@@ -52,17 +52,27 @@ class WordController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Word $word)
     {
-        //
+        return view('words.edit', [
+            'word' => $word,
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Word $word)
     {
-        //
+        $request->validate(Word::$validationRules);
+
+        $word->update([
+            'saying' => $request->saying,
+            'meaning' => $request->meaning,
+            'date' => $request->date,
+        ]);
+
+        return redirect()->route('words.index')->with('success', __('words.successfully_saved'));
     }
 
     /**
