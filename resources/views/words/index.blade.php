@@ -13,6 +13,7 @@
                 <table class="table">
                     <thead>
                         <tr>
+                            <th scope="col">#</th>
                             <th scope="col">{{ __('words.saying') }}</th>
                             <th scope="col">{{ __('words.meaning') }}</th>
                             <th scope="col">{{ __('general.date') }}</th>
@@ -21,6 +22,7 @@
                     <tbody>
                         @foreach ($words as $word)
                             <tr>
+                                <td>{{ count($words) - $loop->index }}</td>
                                 <td><a href="{{ route('words.edit', ['word' => $word]) }}">{{ $word->saying }}</a></td>
                                 <td>{{ $word->meaning }}</td>
                                 <td>{{ $word->date->format('d.m.Y') }}</td>
