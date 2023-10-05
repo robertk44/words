@@ -12,7 +12,7 @@ class WordController extends Controller
      */
     public function index()
     {
-        $words = Word::all();
+        $words = Word::orderByDesc('date')->get();
         return view('words.index', [
             'words' => $words,
         ]);
