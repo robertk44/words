@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Word;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class WordController extends Controller
@@ -23,15 +24,21 @@ class WordController extends Controller
      */
     public function create()
     {
-        //
+        return view('words.create');
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
-        //
+        $request->validate([
+            'saying'=> ['required'],
+            'meaning'=> ['required'],
+            'date'=> ['required'],
+        ]);
+        Word::create($request->all());
+        return redirect()->route('words.index');
     }
 
     /**

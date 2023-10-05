@@ -18,4 +18,4 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::resource('words', WordController::class)->only(['index', 'show']);
+Route::resource('words', WordController::class)->only(['index', 'show', 'create', 'store']);
