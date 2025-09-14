@@ -1,13 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="card" style="width: 18rem;">
-        <div class="card-header">
-            <h3 class="m-0">Card title</h3>
-        </div>
-        <div class="card-body">
-            <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-            <a href="#" class="btn btn-primary">Go somewhere</a>
+    <h1 class="h1 mt-3 mb-4">{{ __('general.dashboard') }}</h1>
+    <div class="row">
+        <div class="col">
+            <div class="card" style="width: 18rem;">
+                <div class="card-header">
+                    <h3 class="m-0">{{ __('general.summary') }}</h3>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{!! trans_choice('words.you_have_already_mastered_words', $wordscount, ['wordscount' => $wordscount]) !!}</p>
+                    <a href="{{ route('words.index') }}" class="btn btn-primary">{{ __('general.to_overview') }}</a>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
