@@ -25,4 +25,9 @@ class Word extends Model
         'meaning' => ['required'],
         'date' => ['required'],
     ];
+
+    public function child()
+    {
+        return $this->belongsTo(Child::class);
+    }
 }
