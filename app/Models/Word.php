@@ -14,6 +14,7 @@ class Word extends Model
         'saying',
         'meaning',
         'date',
+        'child_id',
     ];
 
     protected $casts = [
@@ -24,6 +25,7 @@ class Word extends Model
         'saying' => ['required'],
         'meaning' => ['required'],
         'date' => ['required'],
+        'child_id' => ['required', 'exists:children,id'],
     ];
 
     public function child()

@@ -2,6 +2,7 @@
 
 return [
     'add' => 'Wort hinzufügen',
+    'child' => 'Kind',
     'edit' => 'Wort bearbeiten',
     'meaning' => 'Bedeutung',
     'my_first_words' => 'Meine ersten Worte',

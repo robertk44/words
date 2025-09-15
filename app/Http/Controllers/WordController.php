@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Child;
 use App\Models\Word;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -11,20 +12,25 @@ class WordController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $words = Word::orderByDesc('date')->get();
+        $words = Word::where('child_id', $request->child)->orderByDesc('date')->get();
         return view('words.index', [
             'words' => $words,
+            'child_id' => $request->child,
         ]);
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
-        return view('words.create');
+        $children = Child::all();
+        return view('words.create', [
+            'children' => $children,
+            'child_selected' => $request->child,
+        ]);
     }
 
     /**
@@ -32,13 +38,14 @@ class WordController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        $request->validate([
-            'saying'=> ['required'],
-            'meaning'=> ['required'],
-            'date'=> ['required'],
+        $request->validate(Word::$validationRules);
+        Word::create([
+            'saying' => $request->saying,
+            'meaning' => $request->meaning,
+            'date' => $request->date,
+            'child_id' => $request->child_id,
         ]);
-        Word::create($request->all());
-        return redirect()->route('words.index');
+        return redirect()->route('words.index', ['child' => $request->child_id])->with('success', __('words.successfully_saved'));
     }
 
     /**
@@ -54,7 +61,9 @@ class WordController extends Controller
      */
     public function edit(Word $word)
     {
+        $children = Child::all();
         return view('words.edit', [
+            'children' => $children,
             'word' => $word,
         ]);
     }
@@ -72,7 +81,7 @@ class WordController extends Controller
             'date' => $request->date,
         ]);
 
-        return redirect()->route('words.index')->with('success', __('words.successfully_saved'));
+        return redirect()->route('words.index', ['child' => $word->child])->with('success', __('words.successfully_saved'));
     }
 
     /**

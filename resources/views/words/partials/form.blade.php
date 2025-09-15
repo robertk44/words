@@ -4,6 +4,18 @@
         @method('PUT')
     @endif
     <div class="mb-3">
+        <label for="child_id" class="form-label">{{ __('words.child') }}</label>
+        <select class="form-select @error('child_id') is-invalid @enderror" name="child_id" id="child_id">
+            <option value="">{{ __('general.please_select') }}</option>
+            @foreach ($children as $child)
+                <option value="{{ $child->id }}" {{ (isset($child_selected) && $child->id == $child_selected) ? 'selected' : '' }}>{{ $child->name }}</option>
+            @endforeach
+        </select>
+        @error('child_id')
+            <div class="alert alert-danger">{{ $message }}</div>
+        @enderror
+    </div>
+    <div class="mb-3">
         <label for="saying" class="form-label">{{ __('words.saying') }}</label>
         <input type="text" name="saying" class="form-control @error('saying') is-invalid @enderror" id="saying" value="{{ old('saying', isset($word) ? $word->saying : '') }}" autocomplete="off">
         @error('saying')

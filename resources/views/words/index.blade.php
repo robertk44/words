@@ -4,7 +4,7 @@
     <h1 class="h1 mt-3 mb-4">{{ __('words.words') }}</h1>
     @include('layouts.partials.action-bar', [
         'buttons' => [
-            ['href' => route('words.create'), 'class' => 'btn btn-success', 'icon' => 'plus-circle', 'label' => __('general.add')],
+            ['href' => route('words.create', ['child' => $child_id]), 'class' => 'btn btn-success', 'icon' => 'plus-circle', 'label' => __('general.add')],
         ]
     ])
     <div class="row">
